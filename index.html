@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Nandhi Prides Dairy Farm</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#0d0d0d;
+  overflow-x:hidden;
+  color:white;
+}
+
+/* LOADER */
+
+.loader{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:99999;
+  transition:1s;
+}
+
+.loader.hide{
+  opacity:0;
+  pointer-events:none;
+}
+
+.loader-circle{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  border:4px solid rgba(255,255,255,0.1);
+  border-top:4px solid #f8d67d;
+  animation:spin 1s linear infinite;
+}
+
+.loader h1{
+  margin-top:30px;
+  font-size:50px;
+  letter-spacing:8px;
+  color:#f8d67d;
+}
+
+@keyframes spin{
+  100%{
+    transform:rotate(360deg);
+  }
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:999;
+  padding:22px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  backdrop-filter:blur(12px);
+  background:rgba(0,0,0,0.45);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+nav h1{
+  font-size:32px;
+  color:#f8d67d;
+  font-weight:800;
+}
+
+nav ul{
+  display:flex;
+  gap:35px;
+  list-style:none;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:white;
+  font-size:16px;
+  transition:0.4s;
+}
+
+nav ul li a:hover{
+  color:#f8d67d;
+}
+
+/* HERO */
+
+.hero{
+  height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.hero video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  width:90%;
+  max-width:1200px;
+  animation:fadeUp 1.5s ease;
+}
+
+.hero-content h1{
+  font-size:110px;
+  font-weight:800;
+  line-height:1;
+}
+
+.hero-content p{
+  margin-top:25px;
+  color:#f1e4bc;
+  font-size:24px;
+  line-height:1.8;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.hero-buttons button{
+  padding:16px 38px;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.4s;
+}
+
+.primary-btn{
+  background:#f8d67d;
+  color:black;
+  font-weight:700;
+}
+
+.secondary-btn{
+  background:transparent;
+  border:1px solid white;
+  color:white;
+}
+
+.hero-buttons button:hover{
+  transform:translateY(-5px);
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(60px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* SECTIONS */
+
+section{
+  padding:120px 8%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:80px;
+}
+
+.section-title span{
+  color:#f8d67d;
+  letter-spacing:6px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.section-title h2{
+  margin-top:15px;
+  font-size:65px;
+  font-weight:800;
+}
+
+/* BLOG */
+
+.blog-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:35px;
+}
+
+.blog-card{
+  background:#171717;
+  border-radius:30px;
+  overflow:hidden;
+  transition:0.5s;
+}
+
+.blog-card:hover{
+  transform:translateY(-10px);
+}
+
+.blog-card img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+}
+
+.blog-content{
+  padding:30px;
+}
+
+.blog-content h3{
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.blog-content p{
+  color:#bdbdbd;
+  line-height:1.9;
+}
+
+/* PRODUCTS */
+
+.products{
+  background:#111;
+}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.product-card{
+  height:430px;
+  position:relative;
+  overflow:hidden;
+  border-radius:30px;
+}
+
+.product-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:0.7s;
+}
+
+.product-card:hover img{
+  transform:scale(1.1);
+}
+
+.product-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.95),transparent);
+  display:flex;
+  align-items:flex-end;
+  padding:30px;
+}
+
+.product-overlay h3{
+  font-size:32px;
+}
+
+/* PROCESS */
+
+.timeline{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.timeline-box{
+  position:relative;
+  height:360px;
+  border-radius:35px;
+  overflow:hidden;
+}
+
+.timeline-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.timeline-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.95),rgba(0,0,0,0.25));
+  padding:35px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.timeline-overlay h1{
+  font-size:75px;
+  color:#f8d67d;
+}
+
+.timeline-overlay h3{
+  font-size:34px;
+}
+
+/* CONTACT */
+
+.contact-section{
+  background:#0d0d0d;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.contact-card{
+  width:100%;
+  max-width:1100px;
+  background:#242424;
+  border-radius:25px;
+  overflow:hidden;
+  display:flex;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  animation:floatCard 5s ease-in-out infinite;
+}
+
+.contact-left{
+  width:35%;
+  background:#1d1d1d;
+  padding:70px 50px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.contact-left h1{
+  font-size:65px;
+  line-height:1;
+  color:#ff2c7d;
+}
+
+.contact-left p{
+  color:#999;
+  line-height:1.8;
+  margin-top:30px;
+}
+
+.contact-right{
+  width:65%;
+  padding:70px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.contact-right input,
+.contact-right textarea{
+  width:100%;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+  padding:18px 0;
+  margin-bottom:35px;
+  color:white;
+  font-size:18px;
+  outline:none;
+  transition:0.4s;
+}
+
+.contact-right input:focus,
+.contact-right textarea:focus{
+  border-color:#ff2c7d;
+}
+
+.contact-right textarea{
+  resize:none;
+  height:120px;
+}
+
+.contact-right input::placeholder,
+.contact-right textarea::placeholder{
+  color:#777;
+}
+
+.contact-buttons{
+  display:flex;
+  justify-content:flex-end;
+  gap:25px;
+}
+
+.cancel-btn{
+  background:none;
+  border:none;
+  color:#999;
+  font-size:16px;
+  cursor:pointer;
+  margin-right:50px;
+}
+
+.send-btn{
+  background:none;
+  border:none;
+  color:#ff2c7d;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  margin-left:50px;
+}
+
+@keyframes floatCard{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+/* FOOTER */
+
+footer{
+  background:black;
+  padding:70px 8%;
+  text-align:center;
+}
+
+footer h1{
+  color:#f8d67d;
+  font-size:42px;
+}
+
+footer p{
+  margin-top:20px;
+  color:#888;
+  line-height:1.8;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  nav ul{
+    display:none;
+  }
+
+  .hero-content h1{
+    font-size:55px;
+  }
+
+  .hero-content p{
+    font-size:18px;
+  }
+
+  .section-title h2{
+    font-size:42px;
+  }
+
+  .contact-card{
+    flex-direction:column;
+  }
+
+  .contact-left,
+  .contact-right{
+    width:100%;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+
+<div class="loader" id="loader">
+  <div class="loader-circle"></div>
+  <h1>NANDHI PRIDES</h1>
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h1>NANDHI PRIDES</h1>
+
+<ul>
+  <li><a href="#home">Home</a></li>
+  <li><a href="#blogs">Blogs</a></li>
+  <li><a href="#products">Products</a></li>
+  <li><a href="#process">Process</a></li>
+  <li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<video autoplay muted loop playsinline>
+  <source src="https://media.gettyimages.com/id/1408365994/video/my-favourite-cow.avif?s=640x640&k=20&c=pO9bGFpPpp8rDxmX5wr9kHBbZyqRvBKPPaX9EETsIQA=" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+  <h1>NANDHI PRIDES</h1>
+
+  <p>
+    Pure farm fresh dairy products crafted with heritage,
+    quality and trust directly from our farms.
+  </p>
+
+  <div class="hero-buttons">
+    <button class="primary-btn">Explore Products</button>
+    <button class="secondary-btn">Watch Journey</button>
+  </div>
+
+</div>
+
+</section>
+
+<!-- BLOGS -->
+
+<section id="blogs">
+
+<div class="section-title">
+  <span>OUR STORIES</span>
+  <h2>Dairy Heritage Blogs</h2>
+</div>
+
+<div class="blog-grid">
+
+  <div class="blog-card">
+    <img src="https://static.vecteezy.com/system/resources/thumbnails/041/390/230/small/ai-generated-splash-of-freshness-cow-with-milk-splash-on-yellow-background-photo.jpg">
+
+    <div class="blog-content">
+      <h3>Farm Fresh Milk</h3>
+
+      <p>
+        Every morning our dairy farms collect fresh healthy milk naturally with hygiene and nutrition.
+      </p>
+    </div>
+  </div>
+
+  <div class="blog-card">
+    <img src="https://img500.exportersindia.com/product_images/bc-500/2024/2/12977114/buffalo-milk-1708328312-7258933.jpeg">
+
+    <div class="blog-content">
+      <h3>Buffalo Milk</h3>
+
+      <p>
+        Rich creamy buffalo milk processed with modern technology and traditional quality.
+      </p>
+    </div>
+  </div>
+
+  <div class="blog-card">
+    <img src="https://t4.ftcdn.net/jpg/13/15/19/43/360_F_1315194393_n5AaU76PEJKLB2RZAsRTrnawFw53dvBY.jpg">
+
+    <div class="blog-content">
+      <h3>Village Ghee</h3>
+
+      <p>
+        Handmade premium ghee prepared from natural farm butter.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+<div class="section-title">
+  <span>OUR PRODUCTS</span>
+  <h2>Premium Dairy Collection</h2>
+</div>
+
+<div class="product-grid">
+
+  <div class="product-card">
+    <img src="https://5.imimg.com/data5/SELLER/Default/2024/4/406641752/OI/DV/CP/203496834/fresh-cow-milk-500x500.jpg">
+
+    <div class="product-overlay">
+      <h3>Cow Milk</h3>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=1200&auto=format&fit=crop">
+
+    <div class="product-overlay">
+      <h3>Paneer</h3>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1200&auto=format&fit=crop">
+
+    <div class="product-overlay">
+      <h3>Ice Cream</h3>
+    </div>
+  </div>
+
+</div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section id="process">
+
+<div class="section-title">
+  <span>OUR PROCESS</span>
+  <h2>From Farm To Your Home</h2>
+</div>
+
+<div class="timeline">
+
+  <div class="timeline-box">
+    <img src="https://news.mit.edu/sites/default/files/images/202206/MIT-Labby-01.jpg">
+
+    <div class="timeline-overlay">
+      <h1>01</h1>
+      <h3>Healthy Cattle</h3>
+    </div>
+  </div>
+
+  <div class="timeline-box">
+    <img src="https://media.istockphoto.com/id/2203781891/photo/farmer-pouring-fresh-milk-into-metal-can-outdoors.jpg?s=612x612&w=0&k=20&c=1Cjjc9wPc-Y_LdQl1F4JruJBa69-lMMGQYWT4Hy3paw=">
+
+    <div class="timeline-overlay">
+      <h1>02</h1>
+      <h3>Fresh Collection</h3>
+    </div>
+  </div>
+
+  <div class="timeline-box">
+    <img src="https://www.azosensors.com/images/Article_Images/ImageForArticle_2919_16978098948943834.jpg">
+
+    <div class="timeline-overlay">
+      <h1>03</h1>
+      <h3>Quality Process</h3>
+    </div>
+  </div>
+
+  <div class="timeline-box">
+    <img src="https://play-lh.googleusercontent.com/TJG17gk-drxjb-1sxw2zLM5VPIAxdEic94LnO6Cx7OYREiGbK9tQu1lS_Qj41opUL4F9">
+
+    <div class="timeline-overlay">
+      <h1>04</h1>
+      <h3>Safe Delivery</h3>
+    </div>
+  </div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+
+<div class="section-title">
+  <span>CONTACT US</span>
+  <h2>Get In Touch</h2>
+</div>
+
+<div class="contact-card">
+
+  <div class="contact-left">
+
+    <div>
+      <h1>CONTACT<br>US</h1>
+
+      <p>
+        Premium dairy support available 24/7 for our customers.
+      </p>
+    </div>
+
+    <p>
+      CONTACT INFO : +91 9440552113
+    </p>
+
+  </div>
+
+  <div class="contact-right">
+
+    <input type="text" placeholder="Your Name">
+
+    <input type="email" placeholder="Email Address">
+
+    <input type="text" placeholder="Phone Number">
+
+    <textarea placeholder="Message"></textarea>
+
+   <div class="contact-actions">
+
+  <button type="button" class="cancel-btn">
+    Cancel
+  </button>
+
+  <button type="button" class="send-btn">
+    Send
+  </button>
+
+</div>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h1>NANDHI PRIDES</h1>
+
+<p>
+Delivering purity, freshness and trust directly from our dairy farms.
+</p>
+
+<p style="margin-top:30px;">
+© 2026 Nandhi Prides Dairy Farm. All rights reserved.
+</p>
+
+</footer>
+
+<script>
+
+window.addEventListener("load",()=>{
+
+  setTimeout(()=>{
+
+    document.getElementById("loader").classList.add("hide")
+
+  },1800)
+
+})
+
+</script>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc
+}
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+import {
+  getAnalytics
+}
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyATAIM9ZFldJo0yySTqbXKgb2F-sOfnd4s",
+
+  authDomain: "nandhi-pride.firebaseapp.com",
+
+  projectId: "nandhi-pride",
+
+  storageBucket: "nandhi-pride.firebasestorage.app",
+
+  messagingSenderId: "146774719752",
+
+  appId: "1:146774719752:web:4254c235424a3c465cc0bd",
+
+  measurementId: "G-D5W6H60PEW"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const analytics = getAnalytics(app);
+
+const db = getFirestore(app);
+
+
+const sendBtn =
+document.querySelector(".send-btn");
+
+const cancelBtn =
+document.querySelector(".cancel-btn");
+
+
+
+sendBtn.addEventListener("click", async () => {
+
+  const name =
+  document.querySelector('input[placeholder="Your Name"]').value;
+
+  const email =
+  document.querySelector('input[placeholder="Email Address"]').value;
+
+  const phone =
+  document.querySelector('input[placeholder="Phone Number"]').value;
+
+  const message =
+  document.querySelector("textarea").value;
+
+
+  if(name === "" || email === "" || phone === ""){
+
+    alert("Please fill all fields");
+
+    return;
+
+  }
+
+
+  try{
+
+    await addDoc(collection(db,"contacts"),{
+
+      name:name,
+      email:email,
+      phone:phone,
+      message:message,
+      createdAt:new Date()
+
+    });
+
+    alert("Message Sent Successfully 🔥");
+
+
+    document.querySelector('input[placeholder="Your Name"]').value = "";
+
+    document.querySelector('input[placeholder="Email Address"]').value = "";
+
+    document.querySelector('input[placeholder="Phone Number"]').value = "";
+
+    document.querySelector("textarea").value = "";
+
+  }
+
+  catch(error){
+
+    console.log(error);
+
+    alert("Error Sending Message");
+
+  }
+
+});
+
+
+
+cancelBtn.addEventListener("click",()=>{
+
+  document.querySelector('input[placeholder="Your Name"]').value = "";
+
+  document.querySelector('input[placeholder="Email Address"]').value = "";
+
+  document.querySelector('input[placeholder="Phone Number"]').value = "";
+
+  document.querySelector("textarea").value = "";
+
+});
+
+</script>
+</body>
+</html>
